@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Product decision needed
+    url: https://github.com/
+    about: Use a normal issue with the blocked-by-product-decision label.
+

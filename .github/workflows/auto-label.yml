@@ -1,0 +1,49 @@
+name: auto-label
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  conflict-risk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: changed
+        name: Compute changed files
+        run: |
+          git fetch origin "${GITHUB_BASE_REF}"
+          files=$(git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD")
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$files" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+      - id: classify
+        name: Classify risk
+        run: |
+          set -e
+          files='${{ steps.changed.outputs.files }}'
+          level=low
+          if echo "$files" | grep -E '^(src/|public/|netlify/functions/)' >/dev/null; then
+            level=medium
+          fi
+          if echo "$files" | grep -E '^(supabase/migrations/|\.github/workflows/|package\.json|package-lock\.json|netlify\.toml|STACK\.md|\.claude/|\.codex/)' >/dev/null; then
+            level=high
+          fi
+          echo "level=$level" >> "$GITHUB_OUTPUT"
+      - name: Apply label
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pr="${{ github.event.pull_request.number }}"
+          gh pr edit "$pr" --remove-label conflict-low --remove-label conflict-medium --remove-label conflict-high || true
+          gh pr edit "$pr" --add-label "conflict-${{ steps.classify.outputs.level }}"
+          if [ "${{ steps.classify.outputs.level }}" = "high" ]; then
+            gh pr edit "$pr" --add-label "integration-risk"
+          fi

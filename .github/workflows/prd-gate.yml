@@ -1,0 +1,44 @@
+name: prd-gate
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  prd-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify PRD has been defined and approved
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f docs/PRD.md ]; then
+            echo "::error::docs/PRD.md is missing."
+            exit 1
+          fi
+          # Reject if PRD still equals the template placeholder.
+          if cmp -s docs/PRD.md docs/PRD_TEMPLATE.md; then
+            echo "::error::docs/PRD.md is unchanged from PRD_TEMPLATE.md. Define and approve the PRD before merging implementation."
+            exit 1
+          fi
+          # Require the prd-approved label on the PR (when in a PR context).
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            labels=$(jq -r '.pull_request.labels[].name' "$GITHUB_EVENT_PATH" 2>/dev/null || echo "")
+            # Allow PRs that themselves define/update the PRD without the label.
+            files_changed=$(git diff --name-only "origin/${GITHUB_BASE_REF}"...HEAD || true)
+            if echo "$files_changed" | grep -qx "docs/PRD.md"; then
+              echo "PR touches docs/PRD.md — PRD approval not required to land this PR."
+              exit 0
+            fi
+            if ! echo "$labels" | grep -qx "prd-approved"; then
+              echo "::error::PR lacks 'prd-approved' label. Apply it after a human has approved docs/PRD.md."
+              exit 1
+            fi
+          fi

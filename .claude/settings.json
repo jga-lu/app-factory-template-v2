@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf .)",
+      "Bash(rm -rf ./*)",
+      "Bash(gh repo delete*)",
+      "Bash(gh secret set*)",
+      "Bash(gh secret delete*)",
+      "Bash(gh auth login*)",
+      "Bash(npm publish*)",
+      "Bash(npx -- npm publish*)",
+      "Edit(.github/CODEOWNERS)",
+      "Edit(.github/rulesets/**)",
+      "Edit(.github/workflows/**)",
+      "Edit(.claude/**)",
+      "Edit(.codex/**)",
+      "Edit(supabase/migrations/**)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Edit(STACK.md)",
+      "Edit(AGENTS.md)",
+      "Edit(CLAUDE.md)"
+    ],
+    "ask": [
+      "Edit(package.json)",
+      "Edit(package-lock.json)",
+      "Edit(netlify.toml)",
+      "Edit(docs/PRD.md)",
+      "Edit(docs/ORCHESTRATION.md)",
+      "Edit(docs/WORKTREES.md)",
+      "Bash(git push*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh release*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": ".claude/hooks/scope-guard.sh" }
+        ]
+      }
+    ]
+  }
+}

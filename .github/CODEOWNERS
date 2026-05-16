@@ -1,0 +1,29 @@
+# Default: any path not matched below routes to repo owner.
+*                                   @jga-lu
+
+# Governance and enforcement — never change without human review.
+/AGENTS.md                          @jga-lu
+/CLAUDE.md                          @jga-lu
+/STACK.md                           @jga-lu
+/.github/CODEOWNERS                 @jga-lu
+/.github/rulesets/**                @jga-lu
+/.github/workflows/**               @jga-lu
+/.github/labels.yml                 @jga-lu
+/.github/dependabot.yml             @jga-lu
+/.claude/**                         @jga-lu
+/.codex/**                          @jga-lu
+
+# Product contract.
+/docs/PRD.md                        @jga-lu
+/docs/ORCHESTRATION.md              @jga-lu
+/docs/WORKTREES.md                  @jga-lu
+/docs/POST_MERGE.md                 @jga-lu
+/docs/ROLLBACK.md                   @jga-lu
+
+# Dependency and build surface.
+/package.json                       @jga-lu
+/package-lock.json                  @jga-lu
+/netlify.toml                       @jga-lu
+
+# Data layer.
+/supabase/migrations/**             @jga-lu

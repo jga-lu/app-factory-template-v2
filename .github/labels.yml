@@ -1,0 +1,51 @@
+# Autonomy
+- name: agent-autonomous
+  color: "0e8a16"
+  description: Agents can complete this without human product input.
+- name: human-validation-required
+  color: "fbca04"
+  description: Human product validation is required before merge.
+- name: security-privacy-review
+  color: "b60205"
+  description: Needs a security/privacy review before merge.
+- name: blocked-by-product-decision
+  color: "d93f0b"
+  description: Blocked until a human product decision is made.
+
+# Process
+- name: epic
+  color: "6f42c1"
+  description: Product capability area spanning multiple stories.
+- name: test-first-required
+  color: "1d76db"
+  description: Work should start with a failing test or explicit validation scenario.
+- name: retrospective-improvement
+  color: "5319e7"
+  description: Proposed improvement to the app factory methodology.
+
+# Parallelization risk
+- name: parallel-safe
+  color: "2ea44f"
+  description: Work can proceed in a separate worktree with low integration risk.
+- name: integration-risk
+  color: "b60205"
+  description: Work touches shared contracts, schemas, auth, routing, dependencies, or deploy config.
+- name: needs-coordinator
+  color: "c2e0c6"
+  description: Work requires a landing order, contract owner, or cross-worktree integration plan.
+
+# Conflict (auto-applied by auto-label workflow)
+- name: conflict-low
+  color: "c2e0c6"
+  description: Isolated files or behavior.
+- name: conflict-medium
+  color: "fbca04"
+  description: Touches shared components, contracts, or routing.
+- name: conflict-high
+  color: "b60205"
+  description: Touches schema, auth, permissions, dependencies, or deploy config.
+
+# PRD gate
+- name: prd-approved
+  color: "0e8a16"
+  description: PRD has been approved by the human. Implementation may begin.

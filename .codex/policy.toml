@@ -1,0 +1,40 @@
+# Codex per-repo policy.
+# This file expresses intent; enforcement depends on the Codex runtime version.
+# Pair it with .github/CODEOWNERS + branch protection so violations fail at merge time.
+
+[denied_commands]
+patterns = [
+  "git push --force",
+  "git push -f",
+  "rm -rf /",
+  "rm -rf ~",
+  "rm -rf .",
+  "gh repo delete*",
+  "gh secret set*",
+  "npm publish*",
+]
+
+[protected_paths]
+# Edits here require human approval. Mirror of CODEOWNERS sensitive paths.
+paths = [
+  ".github/CODEOWNERS",
+  ".github/rulesets/**",
+  ".github/workflows/**",
+  ".claude/**",
+  ".codex/**",
+  "supabase/migrations/**",
+  "package.json",
+  "package-lock.json",
+  "netlify.toml",
+  "STACK.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "docs/PRD.md",
+  "docs/ORCHESTRATION.md",
+  "docs/WORKTREES.md",
+]
+
+[scope]
+# Agent must stay inside its declared worktree. Set AGENT_WORKTREE_PATH per task.
+enforce_worktree_scope = true
+worktree_env_var = "AGENT_WORKTREE_PATH"

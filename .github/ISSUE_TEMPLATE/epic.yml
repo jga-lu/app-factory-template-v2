@@ -1,0 +1,37 @@
+name: Epic
+description: Track a product capability area from the PRD.
+title: "[Epic]: "
+labels:
+  - epic
+body:
+  - type: textarea
+    id: prd-reference
+    attributes:
+      label: PRD reference
+      description: Link or quote the approved PRD section.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the product outcome in user-understandable language.
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: Features in this epic
+      description: List the features or stories expected under this epic.
+    validations:
+      required: true
+  - type: dropdown
+    id: human-validation
+    attributes:
+      label: Human validation required?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+

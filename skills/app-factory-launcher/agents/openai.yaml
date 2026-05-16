@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Factory Launcher"
+  short_description: "Start new apps from your app-factory template."
+  default_prompt: "Use $app-factory-launcher to start a new app from the GitHub app-factory template."

@@ -1,0 +1,60 @@
+name: orchestration-snapshot
+
+on:
+  schedule:
+    - cron: '0 7 * * 1' # weekly Monday 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+  issues: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gather orchestration state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mkdir -p docs/orchestration-snapshots
+          date=$(date -u +%Y-%m-%d)
+          out="docs/orchestration-snapshots/${date}.md"
+          {
+            echo "# Orchestration snapshot — ${date}"
+            echo
+            echo "## Open pull requests"
+            gh pr list --state open --json number,title,labels,headRefName,isDraft,updatedAt,author --template '{{range .}}- #{{.number}} `{{.headRefName}}` — {{.title}} ({{if .isDraft}}draft, {{end}}updated {{.updatedAt}}){{"\n"}}{{end}}'
+            echo
+            echo "## Stale branches (no push in 14+ days)"
+            cutoff=$(date -u -d '14 days ago' +%s)
+            git ls-remote --heads origin | awk '{print $2}' | sed 's#refs/heads/##' | while read -r b; do
+              ts=$(git log -1 --format=%ct "origin/$b" 2>/dev/null || echo 0)
+              if [ "$ts" -lt "$cutoff" ] && [ "$b" != "main" ]; then
+                echo "- $b (last push $(date -u -d @"$ts" +%Y-%m-%d))"
+              fi
+            done
+            echo
+            echo "## PRs missing a Plain-English Summary"
+            gh pr list --state open --json number,body --jq '.[] | select(.body | test("Plain-English Summary\\n\\n>") or (test("## Plain-English Summary[\\s\\S]*?\\n\\n\\S") | not)) | "- #\(.number)"'
+            echo
+            echo "## Issues blocked by product decisions"
+            gh issue list --state open --label blocked-by-product-decision --json number,title --template '{{range .}}- #{{.number}} — {{.title}}{{"\n"}}{{end}}'
+            echo
+            echo "## Issues awaiting human validation"
+            gh issue list --state open --label human-validation-required --json number,title --template '{{range .}}- #{{.number}} — {{.title}}{{"\n"}}{{end}}'
+            echo
+            echo "## High-conflict PRs"
+            gh pr list --state open --label conflict-high --json number,title --template '{{range .}}- #{{.number}} — {{.title}}{{"\n"}}{{end}}'
+          } > "$out"
+          echo "Wrote $out"
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/orchestration-snapshots
+          git diff --staged --quiet || git commit -m "chore: orchestration snapshot $(date -u +%Y-%m-%d)"
+          git push

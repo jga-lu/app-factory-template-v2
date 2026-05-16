@@ -1,0 +1,60 @@
+name: Feature or User Story
+description: Define one independently testable behavior or workflow slice.
+title: "[Feature]: "
+labels:
+  - test-first-required
+body:
+  - type: textarea
+    id: user-value
+    attributes:
+      label: User value
+      description: Who benefits and what can they do after this ships?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List objective acceptance criteria.
+      placeholder: |
+        - Given ...
+        - When ...
+        - Then ...
+    validations:
+      required: true
+  - type: textarea
+    id: test-scenarios
+    attributes:
+      label: Test scenarios
+      description: Define the failing tests or validation scenarios before implementation.
+    validations:
+      required: true
+  - type: dropdown
+    id: human-validation
+    attributes:
+      label: Human validation required?
+      description: Choose yes only for product-facing decisions or subjective UX validation.
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies or blockers
+      description: List required prior issues, product decisions, or technical prerequisites.
+    validations:
+      required: false
+  - type: textarea
+    id: worktree-scope
+    attributes:
+      label: Suggested worktree and branch scope
+      description: Suggest owned areas, conflict risks, and whether this should be parallel-safe or coordinator-led.
+      placeholder: |
+        Branch: issue-123-short-slug
+        Worktree: ../worktrees/repo-name-issue-123-short-slug
+        Owned files/modules:
+        Conflict risk:
+    validations:
+      required: false
