@@ -28,7 +28,7 @@ Write-Host '==> Initialising local git and pushing'
 if (-not (Test-Path '.git')) { git init -b main }
 git add -A
 git -c user.email='bot@local' -c user.name='publish-template' commit -m 'Initial template v2' 2>$null
-git remote remove origin 2>$null
+if (git remote 2>$null | Where-Object { $_ -eq "origin" }) { git remote remove origin }
 git remote add origin "https://github.com/$repo.git"
 git push -u origin main
 

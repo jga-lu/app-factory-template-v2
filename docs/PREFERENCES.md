@@ -53,3 +53,11 @@ Agents may propose new entries via a PR labeled `retrospective-improvement`, but
 - Scope: all-projects
 - Preference: Every PR must have a non-empty "Plain-English Summary" section a non-engineer can understand. The human reviewer reads this section first.
 - Rationale: The summary is what the human actually approves.
+
+
+### Merge queue not used (personal account limitation)
+
+- Added: 2026-05-16
+- Scope: all-projects
+- Preference: Do not depend on GitHub Merge Queue. The template currently runs on personal accounts (`jga-lu`), where merge queue is unavailable. Use sequential manual merges instead — open one PR at a time when possible, or merge in dependency order when several land together. The orchestration review (`docs/ORCHESTRATION_REVIEW_PROMPT.md`) is responsible for recommending merge order.
+- Rationale: GitHub gates merge queue behind organization accounts. We can move to a free org later if concurrent-merge volume requires it.
